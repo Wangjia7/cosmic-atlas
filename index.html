@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jiaqi Wang 王佳琪 · Cosmology, AI, Science &amp; Art, Philosophy</title>
+<meta name="theme-color" content="#070b12">
+<meta name="description" content="Jiaqi Wang, astronomy PhD student at Shanghai Jiao Tong University and former visiting PhD student at Durham University. Cosmic web topology, weak lensing, AI, science art and philosophy.">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/atlas.css">
+<link rel="stylesheet" href="assets/coauthors.css">
+<link rel="stylesheet" href="assets/places.css">
+<script defer src="assets/spectrum.js"></script>
+<script defer src="assets/envelope.js"></script>
+<script defer src="assets/nocturne.js"></script>
+<script defer src="assets/synapses.js"></script>
+<script defer src="assets/sky.js"></script>
+<script defer src="assets/main.js"></script>
+<script defer src="assets/study.js"></script>
+<script defer src="assets/filtration.js"></script>
+<script defer src="assets/research.js"></script>
+<script defer src="assets/ideas.js"></script>
+<script defer src="assets/coauthors.js"></script>
+<script defer src="assets/places.js"></script>
+<script defer src="assets/universe.js"></script>
+<script defer src="assets/atlas.js"></script>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="out" viewBox="0 0 24 24"><path d="m5 19 14-14M6 5h13v13"/></symbol>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5 19 12 6 19.5Z" fill="currentColor" stroke-linejoin="round"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="2.4"/></symbol>
+  <symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="1.7" width="14" height="20.6" rx="7"/><path d="M12 6v4"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 0Q12.6 11.4 24 12 12.6 12.6 12 24 11.4 12.6 0 12 11.4 11.4 12 0"/></symbol>
+  <symbol id="fullfield" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="returnfield" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3.5 6 8.5 7 8.5-7"/></symbol>
+  <symbol id="turn" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="source-code" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.23c.57.1.78-.26.78-.56l-.02-2.12c-3.17.69-3.84-1.34-3.84-1.34-.52-1.32-1.26-1.67-1.26-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.52-2.53-.29-5.19-1.27-5.19-5.64 0-1.24.44-2.26 1.17-3.06-.12-.29-.5-1.45.11-3.02 0 0 .96-.31 3.14 1.17A10.98 10.98 0 0 1 12 6.32c.97 0 1.94.13 2.85.38 2.18-1.48 3.13-1.17 3.13-1.17.63 1.57.23 2.73.12 3.02.73.8 1.17 1.82 1.17 3.06 0 4.38-2.66 5.34-5.2 5.62.41.36.78 1.05.78 2.12l-.01 3.12c0 .3.21.67.79.56A11.4 11.4 0 0 0 12 .8Z"/></symbol>
+</defs></svg>
+<div id="cosmos" aria-hidden="true"><canvas id="universe"></canvas><canvas id="penumbra"></canvas></div>
+<div id="field-tools" hidden>
+  <button class="round" id="expand-field" aria-label="Explore background" aria-haspopup="dialog"><svg><use href="#fullfield"/></svg></button>
+  <button class="round" id="field-motion" aria-label="Pause motion"><svg><use href="#pause"/></svg></button>
+</div>
+<dialog id="immersion" aria-labelledby="field-name">
+  <div class="field-top">
+    <div><h2 id="field-name"></h2><p id="field-caption"></p></div>
+    <button class="round" id="close-field" autofocus aria-label="Return to page"><svg><use href="#returnfield"/></svg></button>
+  </div>
+  <label id="immersion-threshold" hidden>
+    <span data-zh="密度阈值">Density threshold</span>
+    <input id="immersion-theta" type="range" min="0" max="250" step="1" value="75" aria-label="Density threshold" data-label="密度阈值">
+    <output id="immersion-count" for="immersion-theta"></output>
+  </label>
+  <div id="idea-views" role="group" aria-label="Philosophical questions" data-label="哲学问题" hidden>
+    <button aria-pressed="true" data-zh="分歧">Disagreement</button>
+    <button aria-pressed="false" data-zh="未决">Open paths</button>
+    <button aria-pressed="false" data-zh="理想化">Idealisation</button>
+  </div>
+  <div class="field-bottom">
+    <div class="transport" id="field-transport" hidden>
+      <button class="round" id="field-audio" aria-label="Play Tidal Nocturne"><svg><use href="#play"/></svg></button>
+      <input id="field-seek" type="range" min="0" max="20" step=".01" value="0" aria-label="Playback position" data-label="播放进度">
+      <span id="field-clock">0:00 / 0:20</span>
+    </div>
+    <span id="field-hint"></span>
+    <div><button class="round" id="field-prev" aria-label="Previous view"><svg class="back"><use href="#arr"/></svg></button>
+    <button class="round" id="field-next" aria-label="Next view"><svg><use href="#arr"/></svg></button>
+    <button class="round" id="field-play" aria-label="Pause motion"><svg><use href="#pause"/></svg></button></div>
+  </div>
+</dialog>
+<a class="skip" href="#research" data-zh="跳至研究">Skip to research</a>
+<header class="bar">
+  <a href="#home" class="brand" aria-label="Jiaqi Wang"><img width="44" height="44" alt="" src="assets/mark.svg"><span>Jiaqi Wang</span></a>
+  <nav id="nav" aria-label="Main navigation" data-label="主导航">
+    <a href="#home" aria-current="location" data-zh="首页">Home</a>
+    <a href="#research" data-zh="宇宙学">Cosmology</a>
+    <a href="#publications" data-zh="论文">Publications</a>
+    <a href="#network" data-zh="合作网络">Collaborations</a>
+    <a href="#ai" data-zh="人工智能">AI</a>
+    <a href="#studio" data-zh="科学艺术">Science &amp; Art</a>
+    <a href="#ideas" data-zh="哲学">Philosophy</a>
+    <a href="#about" data-zh="关于我">About</a>
+  </nav>
+  <div class="tools">
+    <a class="profile-link" href="https://github.com/Wangjia7" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg><use href="#source-code"/></svg></a>
+    <a class="profile-link" href="mailto:jqwang.735@gmail.com" aria-label="Email Jiaqi Wang" data-label="给王佳琪发邮件"><svg><use href="#mail"/></svg></a>
+    <button id="lang" aria-label="切换为中文"><span>中文</span></button>
+    <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><i></i><i></i></button>
+  </div>
+</header>
+<main>
+<section id="home" aria-labelledby="name">
+  <canvas id="starmap" aria-hidden="true"></canvas>
+  <div class="atlas">
+    <div class="identity">
+      <div class="spiral" aria-hidden="true"></div>
+      <div class="profile">
+        <h1 id="name">Jiaqi Wang</h1>
+        <p class="profession"><span data-zh="天文学博士生">PhD student in astronomy</span><i></i><span lang="zh-CN" data-zh="Jiaqi Wang">王佳琪</span></p>
+        <p class="home-base" data-zh="上海交通大学">Shanghai Jiao Tong University</p>
+        <a class="home-icc" href="#about"><span data-zh="曾在杜伦大学 ICC 联合培养">Former visiting PhD student at ICC, Durham</span><svg><use href="#turn"/></svg></a>
+      </div>
+    </div>
+    <div class="pillars">
+      <a class="pillar cosmo" href="#research">
+        <div class="lens" aria-hidden="true"></div>
+        <strong><span data-zh="宇宙学">Cosmology</span><svg><use href="#turn"/></svg></strong>
+        <span class="purpose" data-zh="我的专业根基">My academic roots</span>
+      </a>
+      <a class="pillar machine" href="#ai">
+        <div class="lens" aria-hidden="true"></div>
+        <strong><span data-zh="人工智能">AI</span><svg><use href="#turn"/></svg></strong>
+        <span class="purpose" data-zh="我的研究工具">A tool for research</span>
+      </a>
+      <a class="pillar art" href="#studio">
+        <div class="lens" aria-hidden="true"></div>
+        <strong><span data-zh="科学艺术">Science &amp; Art</span><svg><use href="#turn"/></svg></strong>
+        <span class="purpose" data-zh="我的表达方式">My creative voice</span>
+      </a>
+      <a class="pillar think" href="#ideas">
+        <div class="lens" aria-hidden="true"></div>
+        <strong><span data-zh="哲学">Philosophy</span><svg><use href="#turn"/></svg></strong>
+        <span class="purpose" data-zh="我的反思工具">A lens for reflection</span>
+      </a>
+    </div>
+  </div>
+  <a href="#research" class="enter-research" aria-label="Scroll to cosmology" data-label="向下浏览宇宙学"><svg><use href="#turn"/></svg></a>
+  <button class="round" id="motion" aria-label="Pause motion" title="Pause motion"><svg><use href="#pause"/></svg></button>
+</section>
+<section class="chapter" id="research" aria-label="Cosmology research" data-label="宇宙学研究">
+  <div class="research-nav">
+    <div>
+      <a href="#neutrinos" data-zh="中微子质量">Neutrino mass</a>
+      <a href="#filtration" data-zh="持续同调">Persistence</a>
+      <a href="#lensing" data-zh="弱引力透镜">Weak lensing</a>
+      <a href="#publications" data-zh="论文目录">Publications</a>
+    </div>
+  </div>
+  <article id="neutrinos" class="investigation">
+    <div class="case-grid">
+      <div class="prose">
+        <h2 data-zh="宇宙网拓扑与中微子质量">Neutrino mass from cosmic topology</h2>
+        <p data-zh="增大中微子质量和降低物质涨落振幅 σ₈ 都能抑制结构生长。仅用暗晕计数，很难区分这两种效应。我在杜伦大学计算宇宙学研究所（ICC）联合培养期间，研究了包围宇宙空洞的壳层能否打破这一简并。">Heavier neutrinos and a lower fluctuation amplitude σ₈ can both suppress clustering. Halo counts struggle to distinguish the two. At Durham University’s Institute for Computational Cosmology, I asked whether the shells around cosmic voids could break this degeneracy.</p>
+        <p data-zh="我们提出了持续性分带（persistence strips）。将每个拓扑结构按它能跨越的密度阈值范围分组，再分别计数。在 FLAMINGO 模拟中，增大中微子质量时，低持续性结构增多，高持续性结构减少。把它们加在一起，会掩盖这种反向响应。">We introduced <em>persistence strips</em> to count features separately by the range of density thresholds they survive. In FLAMINGO, increasing the neutrino mass raised the counts in low-persistence bins and lowered them in high-persistence bins. Summing over those bins can hide the signal.</p>
+        <div class="cite-line"><a class="inline" href="https://academic.oup.com/mnras/article/549/2/stag937/8686481" target="_blank" rel="noopener noreferrer">Wang et al. · MNRAS 549, stag937 (2026)<svg><use href="#out"/></svg></a></div>
+      </div>
+      <figure class="evidence" id="nu-figure">
+        <div class="chart-title"><h3 data-zh="宇宙学参数约束">Cosmological constraints</h3><span data-zh="模拟">Simulation</span></div>
+        <div class="switches" role="group" aria-label="Compare cosmological constraints" data-label="比较宇宙学参数约束">
+          <button data-nu="statistic" aria-pressed="true" data-zh="统计量">Statistic</button>
+          <button data-nu="dimension" aria-pressed="false" data-zh="维度">Topology</button>
+          <button data-nu="field" aria-pressed="false" data-zh="物质场">Fields</button>
+          <button data-nu="probes" aria-pressed="false" data-zh="联合探针">Probes</button>
+          <button data-nu="prior" aria-pressed="false" data-zh="先验">Priors</button>
+        </div>
+        <div id="nu-config"></div>
+        <div class="axis-meta">
+          <select id="parameter" aria-label="Cosmological parameter" data-label="宇宙学参数">
+            <option value="3" data-zh="Σmν · 中微子质量和 (eV)">Σmν · Mass sum (eV)</option>
+            <option value="2" data-zh="σ₈ · 涨落振幅">σ₈ · Fluctuation amplitude</option>
+            <option value="0" data-zh="Ωₘ · 物质密度参数">Ωₘ · Matter density</option>
+            <option value="1" data-zh="h · 约化哈勃常数">h · Reduced Hubble constant</option>
+          </select>
+          <span class="truth" id="nu-truth"></span>
+        </div>
+        <div class="intervals" id="nu-plot"></div>
+        <figcaption><p class="figure-note" id="nu-message" aria-live="polite"></p>
+          <p data-zh="同一验证模拟的边缘后验中位数及 68% 可信区间。体积 (350 Mpc)³，高斯平滑尺度 2 Mpc，未加观测噪声。">Marginal posterior medians and 68% credible intervals for one held-out simulation. Volume (350 Mpc)³, Gaussian smoothing at 2 Mpc, no observational noise.</p>
+          <div class="figure-source"><a href="https://academic.oup.com/mnras/article/549/2/stag937/8686481" target="_blank" rel="noopener noreferrer" data-zh="MNRAS · 表 2 与表 3">MNRAS · Tables 2 &amp; 3</a><button data-export="nu" data-zh="下载图表数据 CSV">Download data · CSV</button></div>
+        </figcaption>
+      </figure>
+    </div>
+    <details class="methods" id="nu-method">
+      <summary><span data-zh="推断方法与物理检验">Inference and physical interpretation</span><i class="paper-open" aria-hidden="true"></i></summary>
+      <div class="method-body">
+        <div><h4 data-zh="哪些物理效应留下了信号？">Where does the signal come from?</h4>
+          <p data-zh="令 fν = Ων / Ωₘ，δᴅ 为冷暗物质密度反差。这组无流体模拟假设重子跟随冷暗物质。总物质场 T 与对照场 F 的定义为">Let fν = Ων / Ωₘ and let δ<sub>D</sub> denote the cold dark matter contrast. Baryons trace cold dark matter in this collisionless calculation. We compare the total field T to a control F.</p>
+          <div class="equation">δ<sub>T</sub> = (1 − f<sub>ν</sub>) δ<sub>D</sub> + f<sub>ν</sub> δ<sub>ν</sub><br>δ<sub>F</sub> = (1 − f<sub>ν</sub>) δ<sub>D</sub></div>
+          <p data-zh="在 F 中，中微子密度取空间平均值，但中微子对冷暗物质演化的影响仍在。T 与 F 的约束接近，说明中微子自身的空间聚集在此检验中贡献较小。两条重要的信息来源是冷暗物质结构的生长变化，以及 fν 对总物质单点密度分布的改变。在空洞内，平滑组分占局部物质的比例更大。">In F we set the neutrino density to its spatial mean, keeping its effect on cold matter growth. The similar T and F constraints suggest a small role for neutrino clustering itself here. Both the change in cold matter growth and the imprint of fν on the one-point density distribution matter. In voids the smooth component accounts for a larger share of local mass.</p>
+          <p data-zh="如果用超过阈值的体积分数代替密度作为横轴，T 和 D 的普通贝蒂曲线几乎重合。持续性分带还保留了出生和消亡密度之差，这个差值会随横轴变换而改变。可在上图的“联合探针”中比较单点分布 P(δ) 与拓扑的贡献。">When we threshold by volume fraction, the ordinary Betti curves of T and D nearly coincide. Persistence strips also depend on the distance between birth and death densities. A change of threshold coordinate alters that distance. The Probes view compares the one-point distribution P(δ) with the topology.</p>
+        </div>
+        <div><h4 data-zh="从密度场到后验">From the density field to a posterior</h4>
+          <p data-zh="我们在 512³ 网格上用 CIC 分配质量，平滑后在周期性立方复形上计算持续同调。三个拓扑维度各分五个持续性区间。15 个独立的高斯过程各以十个宇宙学参数和一个密度阈值为输入。我们对每条曲线从高密度端累加、取对数后训练。50 个模拟按 40 个训练、10 个验证重复划分十次。累积统计量的相对残差通常在 1% 以内，最高持续性分带和空洞的误差较大。">We deposit mass on a 512³ grid by cloud-in-cell interpolation, smooth it, and compute persistent homology on a periodic cubical complex. Each of 15 Gaussian processes models one of five strips in one of three dimensions, using ten cosmological parameters and the density threshold as inputs. We train on the log of cumulative counts summed from high density. Over ten splits of 50 simulations (40 training, 10 held out), relative residuals on the cumulative statistic are typically within 1%, with larger errors for voids and the highest persistence strip.</p>
+          <p data-zh="我们对 FLAMINGO 2.8 Gpc 盒子的 512 个子体积做自助重采样，估计宇宙方差，并加入模拟器预测误差的对角项，用 Nautilus 采样。压缩 CMB 先验约束 100θ*、ωcdm 和 ωb，中心取模拟真值，协方差来自 Planck 与 ACT。">We bootstrap 512 subvolumes of the 2.8 Gpc FLAMINGO box, add diagonal emulator errors and sample with Nautilus. Compressed CMB priors on 100θ*, ω<sub>cdm</sub> and ω<sub>b</sub> use the input cosmology as their centre and a Planck/ACT covariance.</p>
+          <p data-zh="把这一精度推广到巡天前，还要检验重子反馈、投影和观测噪声。">Transferring this precision to a survey requires tests of baryonic feedback, projection and measurement noise.</p>
+          <a class="inline" href="https://arxiv.org/abs/2604.02300" target="_blank" rel="noopener noreferrer">arXiv:2604.02300 · §§ 3–7 <svg><use href="#out"/></svg></a>
+        </div>
+      </div>
+    </details>
+  </article>
+  <section id="filtration" class="investigation">
+    <div class="lab-intro">
+      <h3 data-zh="一条环路能持续多久？">How long does a loop survive?</h3>
+      <p data-zh="从高密度向低密度扫描。细丝合拢时，一条环路诞生。内部填满时，环路消亡。拖动阈值，在三幅图里追踪同一组环路。">Lower the density threshold. A loop is born when a ridge closes and dies when its interior fills. Drag the slider to follow the same loops across all three views.</p>
+    </div>
+    <div class="lab-tools">
+      <label class="scan"><span data-zh="密度阈值">Density threshold</span><output id="theta-label" for="theta"></output><input id="theta" aria-label="Density threshold" data-label="密度阈值" type="range" min="0" max="250" step="1" value="75"></label>
+      <div class="switches" role="group" aria-label="Select a persistence strip" data-label="持续性分带">
+        <button data-band="all" aria-pressed="true" data-zh="所有环路">All loops</button>
+        <button data-band="short" aria-pressed="false" data-zh="短持续性">Short</button>
+        <button data-band="mid" aria-pressed="false" data-zh="中持续性">Medium</button>
+        <button data-band="long" aria-pressed="false" data-zh="长持续性">Long</button>
+      </div>
+    </div>
+    <div class="lab-plots">
+      <figure><div><span data-zh="超水平集">Superlevel set</span><span id="scan-count"></span></div><canvas id="density" role="img" aria-label="Synthetic two-dimensional density map" data-label="二维合成密度场"></canvas></figure>
+      <figure><div data-zh="持续图">Persistence diagram</div><div class="lab-plot" id="diagram"></div></figure>
+      <figure><div data-zh="贝蒂曲线">Betti curve</div><div class="lab-plot" id="betti"></div></figure>
+    </div>
+    <p id="readout" aria-live="polite"></p>
+    <p class="lab-caption" data-zh="方法演示采用二维合成场。这里用 β₁ 统计平面环路。论文中的 β₂ 统计三维空洞的外壳。演示中的三个分带仅用于讲解，论文针对各维度分别选取五个分带。">This demonstration computes β₁ on a synthetic 2D field. The paper’s β₂ counts shells around 3D voids. The three illustrative bands here replace the five dimension-specific bands used in the analysis.</p>
+    <details class="methods"><summary><span data-zh="从出生与消亡阈值计算持续性分带">From birth and death thresholds to persistence strips</span><i class="paper-open" aria-hidden="true"></i></summary>
+      <div class="method-body"><div><h4 data-zh="在阈值 θ 计数">Counting at threshold θ</h4>
+        <p data-zh="超水平集包含所有 ρ / ρ̄ ≥ θ 的像素。持续图上，点的横坐标是消亡密度 d，纵坐标是出生密度 b。这里采用 d < θ ≤ b 的约定。落在十字线左上方的点对应仍存在的环路。">The superlevel set contains pixels with ρ / ρ̄ ≥ θ. A point in the diagram has death density d on the horizontal axis and birth density b on the vertical axis. We count it while d &lt; θ ≤ b, in the upper left of the crosshairs.</p>
+        <div class="equation">β<sub>k,I</sub>(θ) = ∑<sub>i</sub> 1[d<sub>i</sub> &lt; θ ≤ b<sub>i</sub>] 1[b<sub>i</sub> − d<sub>i</sub> ∈ I]</div></div>
+        <div><h4 data-zh="为什么要分带？">What does a strip retain?</h4>
+        <p data-zh="持续性 π = b − d，度量的是跨越的密度范围，并非宇宙时间。两个场在某个阈值下可以有相同的环路总数，但短、长持续性的环路占比不同。把三个互不重叠区间 I 的曲线逐点相加，便得到完整的 β₁ 曲线。">Persistence π = b − d measures the density range over which a loop survives. Two fields can have equal loop counts at a threshold but different mixtures of short- and long-lived loops. Summing the three disjoint strips I at each threshold recovers the full β₁ curve.</p>
+        <p data-zh="本例使用开放边界和闭方格。我们按密度升序合并补集中的四连通分量，将与外界不相连的区域配对，并在每次移动滑块时重新标记它们。">This example uses closed squares and open boundaries. We pair bounded regions by merging four-connected components of the complement in order of increasing density, then relabel them at each slider position.</p></div></div>
+    </details>
+    <details class="methods web-guide">
+      <summary><span data-zh="图解宇宙网的结构、节点和环路">Explore filaments, nodes and loops</span><i class="paper-open" aria-hidden="true"></i></summary>
+      <figure class="slice">
+        <canvas id="study" tabindex="0" role="button" aria-label="Conceptual cosmic web. Press Enter to scatter." data-label="宇宙网示意图，按回车让结构散开"></canvas>
+        <div class="switches" role="group" aria-label="Cosmic web view" data-label="宇宙网视图">
+          <button aria-pressed="true" data-study="web" data-zh="结构">Structure</button><button aria-pressed="false" data-study="nodes" data-zh="节点">Nodes</button><button aria-pressed="false" data-study="loops" data-zh="环路">Loops</button>
+        </div>
+        <figcaption id="study-info" aria-live="polite">Illustration · Filaments connect the dense regions.</figcaption>
+      </figure>
+    </details>
+  </section>
+  <article id="lensing" class="investigation">
+    <div class="case-grid">
+      <div class="prose">
+        <h2 data-zh="从弱透镜到暗晕丰度">Weighing haloes with weak lensing</h2>
+        <p data-zh="如果一个星系群的光学中心偏离了暗晕中心，小尺度的透镜信号就会被抹平。质量会因此被低估吗？我们用 DESI 遗产成像巡天 DR9 的星系群和 DECaLS 的 Fourier_Quad 剪切目录，分别以三种中心叠加背景星系的透镜信号。">An offset between a group’s optical centre and its halo centre smooths the lensing signal at small radii. Could that bias the mass estimate? We stacked DECaLS galaxy shapes measured with Fourier_Quad around three candidate centres for groups in the DESI Legacy Imaging Surveys DR9.</p>
+        <p data-zh="我们在 0.1 ≤ z < 0.6 的五个红移区间、七个目录质量区间中，联合拟合暗晕质量、浓度、居中比例、偏移尺度和偏置。以第 20 组为例，居中比例的最佳拟合值从 0.07 到 0.54，三种中心给出的对数质量跨度为 0.07 dex。">Across five redshift bins and seven catalogue mass bins at 0.1 ≤ z &lt; 0.6, we jointly fit halo mass, concentration, centred fraction, offset scale and halo bias. For sample 20, the fitted centred fraction ranges from 0.07 to 0.54, while the log masses span 0.07 dex.</p>
+        <div class="cite-line"><a class="inline" href="https://doi.org/10.3847/1538-4357/ac8986" target="_blank" rel="noopener noreferrer">Wang et al. · ApJ 936, 161 (2022)<svg><use href="#out"/></svg></a></div>
+      </div>
+      <figure class="evidence" id="wl-figure">
+        <div class="chart-title"><h3 id="wl-heading">Changing the centre</h3><span data-zh="观测">Observation</span></div>
+        <div class="switches" role="group" aria-label="Weak lensing measurements" data-label="弱透镜测量">
+          <button data-lens="centre" aria-pressed="true" data-zh="居中比例">Centred fraction</button>
+          <button data-lens="mass" aria-pressed="false" data-zh="暗晕质量">Halo mass</button>
+          <button data-lens="abundance" aria-pressed="false" data-zh="质量函数">Mass function</button>
+        </div>
+        <div class="axis-meta" id="wl-header"></div>
+        <div id="wl-plot" class="intervals"></div>
+        <div id="hmf" hidden>
+          <div class="z-row"><label for="z-range" data-zh="红移范围">Redshift</label><select id="z-range" aria-label="Redshift bin" data-label="红移区间">
+            <option>0.1 ≤ z &lt; 0.2</option><option>0.2 ≤ z &lt; 0.3</option><option selected>0.3 ≤ z &lt; 0.4</option><option>0.4 ≤ z &lt; 0.5</option><option>0.5 ≤ z &lt; 0.6</option>
+          </select></div>
+          <div id="mass-plot"></div>
+          <div id="mass-value" aria-live="polite"></div>
+        </div>
+        <figcaption><p class="figure-note" id="wl-message" aria-live="polite"></p><p id="wl-selection"></p>
+          <div class="figure-source"><a id="wl-source" href="https://arxiv.org/pdf/2207.12771#page=10" target="_blank" rel="noopener noreferrer">Wang et al. · Table 1</a><button data-export="lens" data-zh="下载图表数据 CSV">Download data · CSV</button></div>
+        </figcaption>
+      </figure>
+    </div>
+    <details class="methods" id="wl-method">
+      <summary><span data-zh="从面密度差到累积质量函数">From excess surface density to cumulative abundance</span><i class="paper-open" aria-hidden="true"></i></summary>
+      <div class="method-body">
+        <div><h4 data-zh="把偏心效应纳入模型">Modelling the centre offset</h4>
+          <p data-zh="我们测量的是面密度差 ΔΣ(R) = Σ̄(&lt;R) − Σ(R)。单晕项将居中的 NFW 轮廓和在投影偏移分布上取平均的轮廓混合。">We measure ΔΣ(R) = Σ̄(&lt;R) − Σ(R). The one-halo contribution mixes a centred NFW profile with a profile averaged over projected offsets.</p>
+          <div class="equation">ΔΣ<sub>1h</sub> = f<sub>cen</sub> ΔΣ<sub>NFW</sub> + (1 − f<sub>cen</sub>) ΔΣ<sub>off</sub></div>
+          <p data-zh="双晕项描述邻近物质的贡献。以最亮中心星系为中心时，模型还计入恒星项。M₁₈₀ₘ 指平均内密度为宇宙平均物质密度 180 倍的球内质量。">The two-halo term accounts for correlated matter. The brightest-central-galaxy fit also includes a stellar contribution. M₁₈₀ₘ encloses a mean density 180 times the cosmic mean matter density.</p></div>
+        <div><h4 data-zh="质量标定和选择效应">Calibration and selection</h4>
+          <p data-zh="目录中的群质量由丰度匹配赋予，我们另外用透镜标定质量尺度。构造累积质量函数时，对分组的完备度和纯度作修正，并用蒙特卡洛方法校正质量代理的散布。第 20 组以最亮中心星系拟合的原始对数质量为 14.13，校正后用作丰度阈值的是 14.15。">Catalogue masses come from abundance matching. Lensing supplies a separate mass calibration. To infer cumulative abundances we correct for group completeness and purity, then use Monte Carlo tests to account for scatter in the mass proxy. For sample 20, the BCG log mass of 14.13 becomes a corrected abundance threshold of 14.15.</p>
+          <p data-zh="三个中间红移区间的丰度与 Planck 2018 宇宙学预期相符。首尾区间的偏离仍可能来自样本选择或透镜质量标定的系统误差。">The three intermediate redshift bins agree well with the Planck 2018 prediction. Deviations in the outer bins could still reflect sample selection or systematic errors in the lensing calibration.</p>
+          <a class="inline" href="https://arxiv.org/abs/2207.12771" target="_blank" rel="noopener noreferrer">arXiv:2207.12771 · §§ 3–5 <svg><use href="#out"/></svg></a>
+        </div>
+      </div>
+    </details>
+  </article>
+  <div class="archive" id="publications">
+    <div class="archive-head"><h3 data-zh="研究论文">Publications</h3>
+      <div class="switches" role="group" aria-label="Select publications" data-label="筛选论文">
+        <button data-filter="lead" aria-pressed="true"><span data-zh="第一作者">First author</span><sup>2</sup></button>
+        <button data-filter="collab" aria-pressed="false"><span data-zh="合作研究">Collaborations</span><sup>10</sup></button>
+      </div>
+    </div>
+    <div id="papers">
+<details class="paper" data-role="lead">
+  <summary><span class="paper-year">2026</span><span class="paper-title">Revealing the neutrino mass through persistent homology of the cosmic web</span><span class="paper-open" aria-hidden="true"></span></summary>
+  <div class="paper-details">
+    <p class="paper-meta" data-zh="第一作者 · MNRAS 549, stag937">First author · MNRAS 549, stag937</p>
+    <p class="paper-authors">Jiaqi Wang, Willem Elbers, Carlos S. Frenk, Shaun Cole, Xiaohu Yang, Ian G. McCarthy &amp; Rien van de Weygaert</p>
+    <p data-zh="按持续性分组能保留不同寿命结构对中微子质量的反向响应。三维空洞外壳提供了最强的单维约束。">Splitting a Betti curve by persistence preserves opposite responses to neutrino mass. Shells around voids give the tightest constraint of any single topological dimension.</p>
+    <a class="paper-link" href="#neutrinos"><span data-zh="查看约束图">Explore constraints</span><svg class="up"><use href="#arr"/></svg></a>
+    <a class="paper-link" href="https://doi.org/10.1093/mnras/stag937" target="_blank" rel="noopener noreferrer"><span data-zh="期刊原文">Journal</span><svg><use href="#out"/></svg></a>
+    <a class="paper-link" href="https://arxiv.org/abs/2604.02300" target="_blank" rel="noopener noreferrer">arXiv:2604.02300<svg><use href="#out"/></svg></a>
+  </div>
+</details>
+<details class="paper" data-role="lead">
+  <summary><span class="paper-year">2022</span><span class="paper-title">Halo Properties and Mass Functions of Groups/Clusters from the DESI Legacy Imaging Surveys DR9</span><span class="paper-open" aria-hidden="true"></span></summary>
+  <div class="paper-details">
+    <p class="paper-meta" data-zh="第一作者 · ApJ">First author · ApJ</p>
+    <p class="paper-authors">Jiaqi Wang, Xiaohu Yang, Jun Zhang et al. · The Astrophysical Journal, 936, 161</p>
+    <p data-zh="用 35 个透镜样本检验三种中心定义对拟合暗晕质量的影响，校正质量代理的散布后测量五个红移区间的累积质量函数。">Across 35 lens samples we tested three centre definitions, calibrated halo masses from stacked shear and corrected for proxy scatter to measure cumulative abundances in five redshift bins.</p>
+    <a class="paper-link" href="#lensing"><span data-zh="查看透镜测量">Explore measurements</span><svg class="up"><use href="#arr"/></svg></a>
+    <a class="paper-link" href="https://arxiv.org/abs/2207.12771" target="_blank" rel="noopener noreferrer">arXiv:2207.12771<svg><use href="#out"/></svg></a>
+    <a class="paper-link" href="https://doi.org/10.3847/1538-4357/ac8986" target="_blank" rel="noopener noreferrer" ><span data-zh="期刊原文">Journal</span><svg><use href="#out"/></svg></a>
+  </div>
+</details>
+<details class="paper" data-role="collab">
+  <summary><span class="paper-year">2026</span><span class="paper-title">Sizing the Universe with DESI Galaxy Sizes: Plain Fundamentals of Fundamental-Plane Lensing</span><span class="paper-open" aria-hidden="true"></span></summary>
+  <div class="paper-details">
+    <p class="paper-meta" data-zh="合作作者 · DESI · 预印本">Coauthor · DESI · Preprint</p>
+    <p class="paper-authors">Kun Xu, Jiaqi Wang, Ravi K. Sheth et al.</p>
+    <p data-zh="利用 DESI 亮红星系的基本平面尺寸残差测量引力透镜放大效应。通过标定放大响应，建立以光谱星系为基础的物质分布探针，与传统的星系形状剪切测量互补。">Using Fundamental-Plane size residuals of DESI luminous red galaxies to measure lensing magnification. Calibrating the magnification response provides a spectroscopic route to mapping matter, complementary to measurements based on galaxy shapes.</p>
+    <a class="paper-link" href="https://arxiv.org/abs/2609.09151" target="_blank" rel="noopener noreferrer">arXiv:2609.09151<svg><use href="#out"/></svg></a>
+  </div>
+</details>
+<details class="paper" data-role="collab">
+  <summary><span class="paper-year">2026</span><span class="paper-title">ELUCID-DESI II. Revealing dark matter mass, tidal, and velocity (MTV) fields using galaxy group phase information</span><span class="paper-open" aria-hidden="true"></span></summary>
+  <div class="paper-details">
+    <p class="paper-meta" data-zh="合作作者 · ELUCID-DESI · 预印本">Coauthor · ELUCID-DESI · Preprint</p>
+    <p class="paper-authors">Qingyang Li, Xiaohu Yang, Wensheng Hong, Feng Shi, Youcai Zhang, Jiaqi Wang et al.</p>
+    <p data-zh="利用星系群的相位信息重构暗物质密度场、潮汐场和速度场。通过模拟标定的统计映射与迭代红移空间修正，将观测星系群目录连接到背后的宇宙物质分布。">Reconstructing dark matter density, tidal and velocity fields from galaxy-group phase information. Simulation-calibrated mappings and iterative redshift-space corrections connect observed group catalogues to the underlying cosmic matter distribution.</p>
+    <a class="paper-link" href="https://arxiv.org/abs/2608.26668" target="_blank" rel="noopener noreferrer">arXiv:2608.26668<svg><use href="#out"/></svg></a>
+  </div>
+</details>
+<details class="paper" data-role="collab">
+  <summary><span class="paper-year">2026</span><span class="paper-title">Unveiling the Sources of X-Ray Luminosity in DESI Galaxy Groups: Insights from the SRG/eROSITA All-sky Survey</span><span class="paper-open" aria-hidden="true"></span></summary>
+  <div class="paper-details">
+    <p class="paper-meta" data-zh="合作作者 · eROSITA · ApJ">Coauthor · eROSITA · ApJ</p>
+    <p class="paper-authors">Yun-Liang Zheng, Xiaohu Yang, Teng Liu, Shijiang Chen, Esra Bulbul et al., including Jiaqi Wang · ApJ 997, 111</p>
+    <p data-zh="将 eROSITA X 射线叠加测量与 DESI 星系群结合，区分中心活动星系核与弥散热气体的辐射。研究暗晕质量、AGN 样本选择及位置偏移如何影响对气体信号的判断。">Separating central AGN emission from extended hot gas in DESI galaxy groups using stacked eROSITA X-ray measurements. The analysis examines how halo mass, AGN selection and positional offsets affect the inferred gas signal.</p>
+    <a class="paper-link" href="https://arxiv.org/abs/2511.14216" target="_blank" rel="noopener noreferrer">arXiv:2511.14216<svg><use href="#out"/></svg></a>
+    <a class="paper-link" href="https://doi.org/10.3847/1538-4357/ae21d5" target="_blank" rel="noopener noreferrer" ><span data-zh="期刊原文">Journal</span><svg><use href="#out"/></svg></a>
+  </div>
+</details>
+<details class="paper" data-role="collab">
+  <summary><span class="paper-year">2025</span><span class="paper-title">Direct Measurement of Galaxy Assembly Bias using DESI DR1 Data</span><span class="paper-open" aria-hidden="true"></span></summary>
+  <div class="paper-details">
+    <p class="paper-meta" data-zh="合作作者 · DESI">Coauthor · DESI</p>
+    <p class="paper-authors">Zhiwei Shao, Ying Zu, Andrés N. Salcedo, Jiaqi Wang et al.</p>
+    <p data-zh="结合 DESI 星系群、星系交叉关联与弱引力透镜，检验星系占据如何随大尺度环境变化。">Combining DESI galaxy groups, cross-correlations and weak lensing to test how galaxy occupation depends on large-scale environment.</p>
+    <a class="paper-link" href="https://arxiv.org/abs/2510.20896" target="_blank" rel="noopener noreferrer">arXiv:2510.20896<svg><use href="#out"/></svg></a>
+  </div>
+</details>
+<details class="paper" data-role="collab">
+  <summary><span class="paper-year">2024</span><span class="paper-title">Measuring the conditional luminosity and stellar mass functions of galaxies by combining the DESI LS DR9, SV3 and Y1 data</span><span class="paper-open" aria-hidden="true"></span></summary>
+  <div class="paper-details">
+    <p class="paper-meta" data-zh="合作作者 · DESI · ApJ">Coauthor · DESI · ApJ</p>
+    <p class="paper-authors">Yirong Wang, Xiaohu Yang, Yizhou Gu et al., including Jiaqi Wang · ApJ 971, 119</p>
+    <p data-zh="测量星系光度和恒星质量分布对宿主暗晕质量及红移的依赖。结合 DESI 成像、光谱与基于九天模拟的巡天样本，检验测光红移误差、分组效应和宇宙方差的影响。">Measuring how galaxy luminosity and stellar-mass distributions depend on host halo mass and redshift. DESI imaging, spectroscopy and Jiutian-based mock surveys are combined to assess photometric-redshift errors, group-finding effects and cosmic variance.</p>
+    <a class="paper-link" href="https://arxiv.org/abs/2312.17459" target="_blank" rel="noopener noreferrer">arXiv:2312.17459<svg><use href="#out"/></svg></a>
+    <a class="paper-link" href="https://doi.org/10.3847/1538-4357/ad5294" target="_blank" rel="noopener noreferrer" ><span data-zh="期刊原文">Journal</span><svg><use href="#out"/></svg></a>
+  </div>
+</details>
+<details class="paper" data-role="collab">
+  <summary><span class="paper-year">2024</span><span class="paper-title">Black-Hole-to-Halo Mass Relation From UNIONS Weak Lensing</span><span class="paper-open" aria-hidden="true"></span></summary>
+  <div class="paper-details">
+    <p class="paper-meta" data-zh="合作作者 · UNIONS · 弱透镜">Coauthor · UNIONS · Weak lensing</p>
+    <p class="paper-authors">Qinxun Li, Martin Kilbinger, Wentao Luo et al., including Jiaqi Wang</p>
+    <p data-zh="通过 SDSS 活动星系核周围的 UNIONS 弱透镜信号，连接黑洞质量与宿主暗物质晕质量。比较不同 AGN 样本，并为模拟中的黑洞—暗晕关系提供观测检验。">Using UNIONS weak lensing around SDSS active galactic nuclei to connect black-hole masses with their host dark matter haloes. The measurements compare AGN populations and provide an observational test of black-hole–halo relations in simulations.</p>
+    <a class="paper-link" href="https://arxiv.org/abs/2402.10740" target="_blank" rel="noopener noreferrer">arXiv:2402.10740<svg><use href="#out"/></svg></a>
+  </div>
+</details>
+<details class="paper" data-role="collab">
+  <summary><span class="paper-year">2024</span><span class="paper-title">CSST large-scale structure analysis pipeline: I. Constructing reference mock galaxy redshift surveys</span><span class="paper-open" aria-hidden="true"></span></summary>
+  <div class="paper-details">
+    <p class="paper-meta" data-zh="合作作者 · CSST · MNRAS">Coauthor · CSST · MNRAS</p>
+    <p class="paper-authors">Yizhou Gu, Xiaohu Yang, Jiaxin Han et al., including Jiaqi Wang · MNRAS 529, 4015–4027</p>
+    <p data-zh="基于九天模拟构建面向中国空间站巡天望远镜（CSST）的参考模拟星系红移巡天。结合光锥构造、星系—暗晕匹配与观测测光信息，为评估巡天选择效应和检验大尺度结构分析提供基础。">Building reference mock galaxy redshift surveys from the Jiutian simulation for CSST. Light-cone construction, galaxy–halo assignments and observational photometry provide a basis for evaluating survey selection effects and testing large-scale-structure analyses.</p>
+    <a class="paper-link" href="https://arxiv.org/abs/2403.10754" target="_blank" rel="noopener noreferrer">arXiv:2403.10754<svg><use href="#out"/></svg></a>
+    <a class="paper-link" href="https://doi.org/10.1093/mnras/stae762" target="_blank" rel="noopener noreferrer" ><span data-zh="期刊原文">Journal</span><svg><use href="#out"/></svg></a>
+  </div>
+</details>
+<details class="paper" data-role="collab">
+  <summary><span class="paper-year">2024</span><span class="paper-title">Characterizing the assembly of dark matter halos with protohalo size histories: I. Redshift evolution, relation to descendant halos, and halo assembly bias</span><span class="paper-open" aria-hidden="true"></span></summary>
+  <div class="paper-details">
+    <p class="paper-meta" data-zh="合作作者 · 暗晕形成 · MNRAS">Coauthor · Halo assembly · MNRAS</p>
+    <p class="paper-authors">Kai Wang, H. J. Mo, Yangyao Chen, Huiyuan Wang, Xiaohu Yang, Jiaqi Wang, Yingjie Peng &amp; Zheng Cai · MNRAS 528, 2046–2065</p>
+    <p data-zh="用前身暗晕空间分布尺度的演化描述暗晕形成历史。原晕尺度历史保留了质量吸积历史之外的信息，并将暗晕形成偏置与后代星系群的可观测性质联系起来。">Describing halo assembly through the changing spatial extent of its progenitors. Protohalo size histories retain information beyond mass-accretion histories and connect halo assembly bias with observable properties of descendant galaxy groups.</p>
+    <a class="paper-link" href="https://arxiv.org/abs/2309.01039" target="_blank" rel="noopener noreferrer">arXiv:2309.01039<svg><use href="#out"/></svg></a>
+    <a class="paper-link" href="https://doi.org/10.1093/mnras/stae163" target="_blank" rel="noopener noreferrer" ><span data-zh="期刊原文">Journal</span><svg><use href="#out"/></svg></a>
+  </div>
+</details>
+<details class="paper" data-role="collab">
+  <summary><span class="paper-year">2023</span><span class="paper-title">Satellite Content and Halo Mass of Galaxy Clusters: Comparison between Red-Sequence and Halo-based Optical Cluster Finders</span><span class="paper-open" aria-hidden="true"></span></summary>
+  <div class="paper-details">
+    <p class="paper-meta" data-zh="合作作者 · 星系团选择 · MNRAS">Coauthor · Cluster selection · MNRAS</p>
+    <p class="paper-authors">Jesse B. Golden-Marx, Ying Zu, Jiaqi Wang, Hekun Li, Jun Zhang &amp; Xiaohu Yang</p>
+    <p data-zh="比较红序列与基于暗晕的星系团目录中的卫星星系组成和弱透镜质量。检验星系团选择与中心定位如何改变成员星系分布，以及对星系团宇宙学中质量—丰富度标定的影响。">Comparing satellite populations and weak-lensing masses for red-sequence and halo-based cluster catalogues. The study tests how cluster selection and centring change the galaxy content, with implications for mass–richness calibration in cluster cosmology.</p>
+    <a class="paper-link" href="https://arxiv.org/abs/2212.13270" target="_blank" rel="noopener noreferrer">arXiv:2212.13270<svg><use href="#out"/></svg></a>
+    <a class="paper-link" href="https://doi.org/10.1093/mnras/stad2174" target="_blank" rel="noopener noreferrer" ><span data-zh="期刊原文">Journal</span><svg><use href="#out"/></svg></a>
+  </div>
+</details>
+<details class="paper" data-role="collab">
+  <summary><span class="paper-year">2022</span><span class="paper-title">First measurement of the characteristic depletion radius of dark matter haloes from weak lensing</span><span class="paper-open" aria-hidden="true"></span></summary>
+  <div class="paper-details">
+    <p class="paper-meta" data-zh="合作作者 · MNRAS">Coauthor · MNRAS</p>
+    <p class="paper-authors">Matthew Fong, Jiaxin Han, Jun Zhang, Xiaohu Yang, Hongyu Gao, Jiaqi Wang, Hekun Li, Antonios Katsianis &amp; Pedro Alonso</p>
+    <p data-zh="通过弱引力透镜探测暗物质晕周围的物质耗竭区域，并比较 depletion、splashback 与 virial 边界。">Probing the matter-depletion region around dark matter haloes with weak lensing, and comparing depletion, splashback and virial boundaries.</p>
+    <a class="paper-link" href="https://arxiv.org/abs/2205.01816" target="_blank" rel="noopener noreferrer">arXiv:2205.01816<svg><use href="#out"/></svg></a>
+    <a class="paper-link" href="https://doi.org/10.1093/mnras/stac1263" target="_blank" rel="noopener noreferrer" ><span data-zh="期刊原文">Journal</span><svg><use href="#out"/></svg></a>
+  </div>
+</details>
+    </div>
+  </div>
+</section>
+<section id="network" class="chapter"></section>
+<section id="ai" class="hero" aria-labelledby="ai-title">
+  <canvas id="sky" tabindex="0" role="button" aria-label="Neural web of stars. Press Enter to fire a neuron." aria-describedby="tip"></canvas>
+  <div id="layer-labels" aria-hidden="true">
+    <span data-zh="输入">Input</span><span data-zh="隐藏层">Hidden layers</span><span data-zh="输出">Output</span>
+  </div>
+  <div class="intro">
+    <h2 id="ai-title" data-zh="AI 是我的研究工具">AI as a research tool</h2>
+    <p class="mission" data-zh="我会请 AI 帮忙找出计算中容易出错的边界情况。拿这里的持续同调演示来说，恰好到达环路消亡的密度时，把一个小于号写成小于等于号，就会把已经消亡的环路也算进去。对照密度图，我可以直接检验程序给出的结果。">I can ask AI to look for edge cases in a calculation. Take the persistence diagram on this page. A loop disappears at its death threshold. Using ≤ instead of &lt; at that boundary would still count it. I can check the result directly against the density map.</p>
+    <p class="ai-note" data-zh="这里展示一个示意网络。切到「逐层传递」，选择左侧输入点，看看哪些输出会亮起。权重仅用于演示。">Try Signal Flow and choose an input to see which outputs light up. The network uses illustrative weights.</p>
+    <div class="actions">
+      <a class="inline" href="#filtration"><span data-zh="查看持续同调演示">Persistence demo</span><svg class="up"><use href="#arr"/></svg></a>
+      <button class="listen" id="listen"><span class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="listen-label">Listen to a galaxy</span></button>
+    </div>
+  </div>
+  <div class="controls">
+    <div id="tip"><svg><use href="#mouse"/></svg><span>Move to bend · Click to fire a neuron</span></div>
+    <div class="scene-controls">
+      <button class="round" id="prev" aria-label="Previous scene"><svg class="back"><use href="#arr"/></svg></button>
+      <div class="scene-name" aria-live="polite"><span id="count">01</span><i></i><span id="scene">Neural Web</span></div>
+      <button class="round" id="next" aria-label="Next scene"><svg><use href="#arr"/></svg></button>
+    </div>
+
+  </div>
+</section>
+<section id="studio" class="chapter">
+  <div class="feature sound">
+    <div class="prose">
+      <h2 data-zh="科学艺术">Science &amp; Art</h2>
+      <p data-zh="我用声音、图像和文字表达科学想法。《潮汐夜曲》把 020 号星系的光谱写成一段二十秒的音乐。播放时，光标从短波扫向长波，每条选中的谱线响起一个音。听到 10.84 秒时，留意氢的 Hα 谱线。">I work with sound, images and writing. In <em>Tidal Nocturne</em>, the spectrum of galaxy 020 becomes a twenty-second score. Each selected spectral line cues a note as the player sweeps from short to long wavelengths. Listen for hydrogen’s Hα line at 10.84 seconds.</p>
+      <div class="credits"><span data-zh="《宇宙有谱》 · 星系 020">Cosmic Score · Galaxy 020</span><br><a href="https://data.desi.lbl.gov/doc/acknowledgments/" target="_blank" rel="noopener noreferrer">DESI Collaboration · DR1</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></div>
+    </div>
+    <figure class="player">
+      <div class="sound-head"><span data-zh="潮汐夜曲">Tidal Nocturne</span><span id="clock">0:00 / 0:20</span></div>
+      <canvas id="spectrum" role="img" aria-label="Rebinned DESI spectrum of target 39627785483847652, with Hα at 6972.49 Å." data-label="DESI 目标 39627785483847652 重分箱后的光谱，Hα 位于 6972.49 埃"></canvas>
+      <audio preload="metadata" id="track" src="assets/galaxy020.mp3"></audio>
+      <div class="transport"><button class="round" id="playback" aria-label="Play Tidal Nocturne"><svg><use href="#play"/></svg></button><input id="seek" type="range" min="0" max="20" step=".01" value="0" aria-label="Playback position" data-label="播放进度"></div>
+      <figcaption class="concert-caption">
+        <span data-zh="低音牵动宇宙网，音符沿细丝传开。">Bass moves the web. Notes travel along its filaments.</span>
+        <button id="concert-view" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#fullfield"/></svg><span data-zh="沉浸观看">Full view</span></button>
+      </figcaption>
+      <figcaption id="audio-status" role="status"></figcaption>
+    </figure>
+  </div>
+  <div class="work-list">
+    <a href="https://github.com/Wangjia7/Cosmic-Web-Sonification" target="_blank" rel="noopener noreferrer"><span data-zh="声音实验">Sonification</span><strong data-zh="宇宙网声化">Cosmic Web Sonification</strong><svg><use href="#out"/></svg></a>
+    <a href="https://wangjia7.github.io/A-Cosmic-Topology-Handbook-for-Everyone/" target="_blank" rel="noopener noreferrer"><span data-zh="科普手册">Field guide</span><strong data-zh="写给每个人的宇宙拓扑手册">A Cosmic Topology Handbook for Everyone</strong><svg><use href="#out"/></svg></a>
+    <a href="https://github.com/Wangjia7/Nebulae-Handbook-A-Guide-to-Dying-Becoming-and-Seeing" target="_blank" rel="noopener noreferrer"><span data-zh="科学写作">Writing</span><strong data-zh="星云，消逝、新生与观看">Nebulae: Dying, Becoming &amp; Seeing</strong><svg><use href="#out"/></svg></a>
+  </div>
+</section>
+<section id="ideas" class="chapter">
+  <div class="ideas-title"><h2 data-zh="哲学与反思">Philosophy</h2>
+    <p data-zh="本科辅修哲学时，我习惯了追问一个论证究竟说明了什么。现在和 AI 一起工作时，我也常回到这几个问题。">I minored in philosophy as an undergraduate. The habit of asking exactly what an argument establishes has followed me into my work with AI.</p>
+  </div>
+  <div class="idea-space" aria-hidden="true"></div>
+  <div class="questions">
+    <details open><summary><svg><use href="#star"/></svg><span data-zh="谁来判断一个想法是否新颖？">Who gets to decide if an idea is new?</span><i class="paper-open" aria-hidden="true"></i></summary>
+      <p data-zh="假如两位科学家对一个想法是否新颖意见相左，给 AI 一个平均分，就抹掉了最值得研究的分歧。我想知道他们各自想起了哪篇前作，又认为这一次改变了什么。">If two scientists disagree about originality, an average score hides the part I most want an AI to learn from. Which earlier work did each scientist have in mind? What, in their view, actually changed?</p></details>
+    <details><summary><svg><use href="#star"/></svg><span data-zh="没能回答一个问题，算有进展吗？">Can an unanswered question still move forward?</span><i class="paper-open" aria-hidden="true"></i></summary>
+      <p data-zh="一个模型也许能找出论证从哪条假设开始失效，即便它还解不出原问题。我希望它说清那条边界，也提醒我哪些情形仍然没有答案。">An AI might find the precise assumption under which an argument breaks down, even if it cannot settle the original question. I want it to show me that boundary and keep the remaining cases in view.</p></details>
+    <details><summary><svg><use href="#star"/></svg><span data-zh="一个理想化的宇宙，能教会我们什么？">What can an idealised universe teach us?</span><i class="paper-open" aria-hidden="true"></i></summary>
+      <p data-zh="在纸上，我可以假定宇宙处处均匀。可在巡天图里，我关心的偏偏是那些不均匀的细丝和空洞。换了问题，原先被忽略的东西，什么时候会成为关键？">On paper I can start with a perfectly smooth universe. In a galaxy survey, the very things I want to study are the filaments and voids that break that smoothness. When does a detail we set aside become the point of the investigation?</p></details>
+  </div>
+</section>
+<section id="about" class="chapter">
+  <div class="feature">
+    <div class="prose"><h2 data-zh="关于我">About me</h2>
+      <p data-zh="我是王佳琪，在上海交通大学攻读天文学博士，曾赴英国杜伦大学计算宇宙学研究所联合培养。我用数值模拟研究宇宙网，也用弱引力透镜研究星系群周围的暗物质。">I’m Jiaqi Wang, a PhD student in astronomy at Shanghai Jiao Tong University. My research spans simulations of the cosmic web and measurements of dark matter around galaxy groups using weak gravitational lensing.</p>
+      <p data-zh="我做过大学物理实验课助教，也给中学生讲天文。离开电脑的时候，我喜欢摄影、徒步和划船。">I’ve taught in university physics labs and given astronomy talks to school students. Away from the screen, I enjoy photography, hiking and rowing.</p>
+      <p data-zh="宇宙学是我的专业根基，AI 是我的研究工具，科学艺术是我的表达方式，哲学是我的反思工具。">Cosmology is at the heart of my work. I use AI to explore ideas in my research, art to give them form and philosophy to question my assumptions.</p></div>
+    <dl class="bio">
+      <dt data-zh="博士联合培养">Visiting PhD student</dt><dd><strong data-zh="杜伦大学">Durham University</strong><span data-zh="计算宇宙学研究所（ICC）">Institute for Computational Cosmology</span></dd>
+      <dt data-zh="天文学博士研究生">PhD student in astronomy</dt><dd><strong data-zh="上海交通大学">Shanghai Jiao Tong University</strong><span data-zh="李政道研究所（TDLI）">Tsung-Dao Lee Institute</span></dd>
+      <dt data-zh="天文学学士 · 辅修哲学">BSc in astronomy · Minor in philosophy</dt><dd><strong data-zh="上海交通大学">Shanghai Jiao Tong University</strong></dd>
+    </dl>
+  </div>
+</section>
+<footer id="contact" class="chapter">
+  <div class="feature contact-row"><h2 data-zh="来聊聊吧">Get in touch</h2>
+    <div class="links"><a href="mailto:jqwang.735@gmail.com">jqwang.735@gmail.com<svg><use href="#out"/></svg></a><a href="mailto:wangjia777@sjtu.edu.cn">wangjia777@sjtu.edu.cn<svg><use href="#out"/></svg></a>
+    <a href="https://github.com/Wangjia7" target="_blank" rel="noopener noreferrer">GitHub<svg><use href="#out"/></svg></a></div>
+  </div>
+  <details id="chinese-introduction" lang="zh-CN"><summary>中文介绍<i class="paper-open" aria-hidden="true"></i></summary>
+    <p>你好，我是王佳琪。我在上海交通大学攻读天文学博士，曾赴杜伦大学计算宇宙学研究所联合培养。我关心宇宙网里的细丝如何交织成环，也想知道这些环路能否帮我们测量中微子的质量。</p>
+    <p>宇宙学是我的专业根基，AI 是我的研究工具，科学艺术是我的表达方式，哲学是我的反思工具。</p>
+    <p>我喜欢把天文学讲给没学过它的人听，也在尝试用不同的艺术形式探索科学问题。比如在《宇宙有谱》里，我把星系光谱上的特征谱线放到时间轴上，听听氢和氧分别在什么时候出现。</p>
+    <p>本科时我辅修哲学。现在，我也常常追问，当 AI 带来一个看似新颖的解释时，我们如何判断它究竟新在哪里？如果这些问题也让你好奇，欢迎来信。</p>
+  </details>
+  <div class="end"><span>© Jiaqi Wang · 王佳琪</span><a href="#home" class="inline"><span data-zh="回到顶部">Back to top</span><svg class="up"><use href="#arr"/></svg></a></div>
+</footer>
+</main>
+</body></html>
