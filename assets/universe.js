@@ -91,10 +91,19 @@
     clusters.forEach((node,i)=>node.arrival=[16,14,18,6].map(id=>dist[id][i]));
     return arcs;
   }
-  function build(){
+  // Keep the original sampling order. Yield between batches so the index
+  // can paint and accept input while its background is being prepared.
+  async function build(){
+    const onHome=()=>!document.hidden&&(!location.hash||location.hash==='#home')&&scrollY<innerHeight/2;
+    let batchStart=performance.now();
     const arcs=routes();
     const strands=Array.from({length:66},()=>[random()*2-1,random()*tau,random()-.5,random()*.4]);
     for(let i=0,j=0;i<count;i++){
+      if(i%4096===0&&performance.now()-batchStart>=9&&onHome()){
+        if(window.scheduler?.yield)await window.scheduler.yield();
+        else await new Promise(resolve=>setTimeout(resolve,0));
+        batchStart=performance.now();
+      }
       const route=choose(arcs),{a,b,dx,dy,bend,ripple,phase}=route;
       const u=random(),v=u*tau,sw=sin(PI*u);
       const knot=i%7===0,node=knot?(u>.5?b:a):null;
@@ -398,7 +407,7 @@
     gl.bindBuffer(gl.ARRAY_BUFFER,labBuffer);
   }
   function prepareStudy(){
-    if(currentPose)return;
+    if(currentPose||!started)return;
     priorPose=currentPose=pose(idea,vertices);
     syncStudies();
   }
@@ -420,7 +429,8 @@
   }
   // The background follows the most recently opened argument. Readers can
   // still compare several answers side by side with the picture on desktop.
-  let recent=[0],reading=0,requested=-1;
+  let recent=questions.map((q,i)=>i).filter(i=>questions[i].open);
+  let reading=recent[recent.length-1]||0,requested=-1;
   const compact=matchMedia('(max-width:880px)');
   questions.forEach((q,i)=>q.querySelector('summary').addEventListener('click',()=>{
     requested=q.open?-1:i;
@@ -744,8 +754,10 @@
   function activate(){
     flash=stopped()?0:1;render=true;wake();
   }
+  let pendingField;
   document.addEventListener('densitychange',e=>{
-    updateField(e);
+    if(started)updateField(e);
+    else pendingField=e;
     if(open())labels();
     render=true;wake();
   });
@@ -824,22 +836,18 @@
   window.addEventListener('scroll',scroll,{passive:true});
   window.addEventListener('resize',resize,{passive:true});
   document.addEventListener('toggle',invalidate,true);
-  const direct=['#network','#ai','#about','#places','#ideas','#studio','#research','#publications'].includes(location.hash)?location.hash:null;
-  document.fonts.ready.then(()=>{
-    if(direct)requestAnimationFrame(()=>{
-      const section=$(direct);
-      if(location.hash===direct&&Math.abs(section.getBoundingClientRect().top)<innerHeight*.4)
-        section.scrollIntoView({block:'start',behavior:'instant'});
-    });
-    invalidate();
-  });
-  build();updateField();if(gl)initGL();
-  started=true;resize();displayStudy(0);
-  // Prime the three poses while the browser is idle, after the opening sky.
-  if('requestIdleCallback' in window){
-    requestIdleCallback(()=>{
+  document.fonts.ready.then(invalidate);
+  build().then(()=>{
+    updateField(pendingField);pendingField=null;
+    if(gl)initGL();
+    started=true;resize();displayStudy(open()?idea:reading);
+    if(scene===3)prepareStudy();
+    // Opening full view still prepares the selected pose immediately in setScene.
+    whenNear($('#ideas'),()=>{
       prepareStudy();
-      requestIdleCallback(()=>{pose(1,vertices);requestIdleCallback(()=>pose(2,vertices))});
+      if('requestIdleCallback' in window){
+        requestIdleCallback(()=>{pose(1,vertices);requestIdleCallback(()=>pose(2,vertices))});
+      }
     });
-  }
+  });
 })();

@@ -1,3 +1,14 @@
+// Construct each off-screen illustration once, shortly before it enters view.
+function whenNear(element,start){
+  if(!('IntersectionObserver' in window)){start();return}
+  const observer=new IntersectionObserver(entries=>{
+    if(!entries.some(e=>e.isIntersecting))return;
+    observer.disconnect();
+    start();
+  },{rootMargin:'500px 0px'});
+  observer.observe(element);
+}
+
 (() => {
   'use strict';
   const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
@@ -57,6 +68,7 @@
   reduced.addEventListener('change',describe);
   function changeScene(i){
     scene=(i+scenes.length)%scenes.length;
+    $('#ai').dataset.projection=String(scene);
     $('#count').textContent='0'+(scene+1);
     $('#scene').textContent=scenes[scene][Number(zh)];
     document.dispatchEvent(new CustomEvent('projection',{detail:scene}));
@@ -102,6 +114,12 @@
     if(!track.paused){track.pause();return}
     try{
       if(track.ended||track.currentTime>=19.99)track.currentTime=0;
+      // Assign the recording only on a play gesture, including in full view.
+      if(!track.hasAttribute('src')){
+        const offset=track.currentTime;
+        track.src=track.dataset.src;
+        if(offset)track.currentTime=offset;
+      }
       nocturne.start();
       await track.play();
     }catch(e){
@@ -126,7 +144,8 @@
     plot.height=flat.height=Math.round(h*dpr);
     for(const context of [g,c])context.setTransform(dpr,0,0,dpr,0,0);
     const x=wave=>8+((wave-spectrum.lo)/(spectrum.hi-spectrum.lo))*(w-16);
-    const y=flux=>h-37-Math.asinh(Math.max(flux,-4)/10)/Math.asinh(Math.max(...spectrum.flux)/10)*(h-74);
+    const scale=Math.asinh(Math.max(...spectrum.flux)/10);
+    const y=flux=>h-37-Math.asinh(Math.max(flux,-4)/10)/scale*(h-74);
     c.font='12px Sora,sans-serif';
     const tint=c.createLinearGradient(0,0,w,0);
     ['#9391ff','#7fc1fb','#95d6de','#ecda9e','#faa876','#ec8f81'].forEach((color,i)=>tint.addColorStop(i/5,color));
@@ -171,8 +190,10 @@
   track.addEventListener('timeupdate',updateProgress);
   document.addEventListener('visibilitychange',sweep);
   document.addEventListener('motionchange',sweep);
-  new ResizeObserver(drawChart).observe(plot);
-  document.fonts.ready.then(drawChart);
+  whenNear(plot,()=>{
+    new ResizeObserver(drawChart).observe(plot);
+    if(document.fonts.status==='loading')document.fonts.ready.then(drawChart);
+  });
   const savedName=$('#name').textContent;
   function setLanguage(value){
     zh=value;
@@ -180,7 +201,7 @@
     document.title=tr('Jiaqi Wang 王佳琪 · Cosmology, AI, Science & Art, Philosophy','王佳琪 Jiaqi Wang · 宇宙学、AI、科学艺术与哲学');
     for(const [el,en] of words) {
       if(zh)el.textContent=el.dataset.zh;
-      else el.innerHTML=en;
+      else if(el.innerHTML!==en)el.innerHTML=en;
     }
     for(const [el,en] of labels)el.setAttribute('aria-label',tr(en,el.dataset.label));
     $('#name').textContent=tr(savedName,'王佳琪');

@@ -198,15 +198,18 @@
   }
   function measure(){
     const box=canvas.getBoundingClientRect();
-    w=box.width;h=box.height;
-    dpr=min(devicePixelRatio||1,2,Math.sqrt(4400000/(w*h)));
-    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-    g.setTransform(dpr,0,0,dpr,0,0);
+    const ratio=min(devicePixelRatio||1,2,Math.sqrt(4400000/(box.width*box.height)));
+    const changed=box.width!==w||box.height!==h||ratio!==dpr;
+    w=box.width;h=box.height;dpr=ratio;
     anchors.forEach((el,i)=>{
       const r=el.getBoundingClientRect();
       const radius=i===4?r.height*.5:r.width*.5;
       positions[i]={x:r.left+r.width*.5-box.left,y:r.top+r.height*.5-box.top,r:radius,focus:positions[i]?.focus||0};
     });
+    // Font loading can move the icons without changing the seeded star field.
+    if(!changed){mark();paint(0);wake();return}
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    g.setTransform(dpr,0,0,dpr,0,0);
     stars=layer(canvas.width,canvas.height);
     const c=stars.getContext('2d');c.scale(dpr,dpr);
     seed=21989;

@@ -1,4 +1,4 @@
-(() => {
+whenNear(document.getElementById('ai'), () => {
   'use strict';
   const sky = document.getElementById('sky');
   const hero = document.getElementById('ai');
@@ -267,9 +267,10 @@
     sky.addEventListener('webglcontextlost',e=>{ e.preventDefault(); stop(); });
     sky.addEventListener('webglcontextrestored',()=>{setup();resize();sync()});
   }else fallback=sky.getContext('2d');
-  let time=0, last=0, frame=0, inView=true, mode=0;
+  let time=0, last=0, frame=0, inView=true, mode=Number(hero.dataset.projection||0);
+  hero.dataset.layers=String(mode===1);
   let px=0,py=0,tx=0,ty=0,cx=0,cy=0,age=20,tiltX=0,tiltY=0,intensity=0,active=false;
-  let mix=[1,0,0],start=mix.slice(),transition=1;
+  let mix=[0,1,2].map(i=>Number(i===mode)),start=mix.slice(),transition=1;
   const track=document.getElementById('track');
   const silence=new Float32Array(4);
   let harmony=silence;
@@ -448,4 +449,4 @@
   watcher.observe(hero);watcher.observe(document.querySelector('.intro'));
   document.fonts.ready.then(resize);
   resize();sync();
-})();
+});

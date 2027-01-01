@@ -1,4 +1,4 @@
-(() => {
+function startStudy(){
   'use strict';
   const canvas = document.querySelector('#study');
   const ctx = canvas?.getContext('2d');
@@ -209,4 +209,15 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(canvas);
   } else { visible = true; sync(); }
+}
+
+(() => {
+  const guide=document.querySelector('.web-guide');
+  function show(){
+    if(!guide.open)return;
+    guide.removeEventListener('toggle',show);
+    startStudy();
+  }
+  guide.addEventListener('toggle',show);
+  show();
 })();

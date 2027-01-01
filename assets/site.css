@@ -1,5 +1,5 @@
-@font-face{font-family:Libertine;src:url("fonts/LinLibertine_DR_G.ttf") format("truetype");font-weight:400;font-display:swap}
-@font-face{font-family:Sora;src:url("fonts/sora-variable.ttf") format("truetype");font-weight:100 800;font-display:swap}
+@font-face{font-family:Libertine;src:url("fonts/libertine.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Sora;src:url("fonts/sora.woff2") format("woff2");font-weight:100 800;font-display:swap}
 :root{--ink:#070b12;--light:#f6f3ec;--cool:#c0c9d9;--fog:#9daac1;--gold:#efc396;--line:#283040;--pad:clamp(28px,5vw,106px);--display:Libertine,"Times New Roman","Songti SC",serif;--sans:Sora,"PingFang SC","Microsoft Yahei",sans-serif;scroll-behavior:smooth;scrollbar-color:#596478 var(--ink);color-scheme:dark}
 *{box-sizing:border-box}
 body,h1,h2,h3,p,dl,dd,figure{margin:0}

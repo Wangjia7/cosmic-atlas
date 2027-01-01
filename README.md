@@ -14,3 +14,9 @@ The animated backgrounds are illustrations. Map outlines are from [Natural Earth
 ## Local preview
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1` in the repository root and visit [localhost](http://127.0.0.1:8000/). No build step is needed. GitHub Pages serves the root of the `main` branch.
+
+## Editing
+
+Edit the markup in `src/index.html` and the individual CSS and JavaScript files in `assets/`. Run `python3 build.py` and commit the generated `index.html` and `assets/chapters.js` with the sources. The page includes the styles and interactive index, so it can render while the chapter bundle downloads.
+
+When adding text, install `fonttools[woff]` in a Python environment and run `python3 build.py --fonts` to refresh the WOFF2 subsets from the original fonts. Commit the regenerated fonts as well. The player requests the recording only on the first play action.
